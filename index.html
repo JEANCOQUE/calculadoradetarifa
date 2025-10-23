@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .contenedor {
+      background-color: #cecaca;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Calculadora de Tarifas de Transporte</h1>
+
+    <script>
+
+      let nombre = prompt("Ingrese su nombre:")
+      let tipo = parseInt(prompt("Seleccione el tipo de transporte:\n1  Bus Urbano\n2  Metro\n3  Taxi\n4  Intermunicipal"))
+      let condicion = parseInt(prompt("Seleccione su condición especial:\n1  Estudiante\n2  Adulto mayor\n3  Ninguna"))
+
+
+      let transporte = ""
+      let valorBase = 0
+      let descuento = 0
+      let valorFinal = 0
+      let mensaje = ""
+      let color = ""
+
+
+      switch (tipo) {
+        case 1:
+          transporte = "Bus Urbano"
+          valorBase = 2500
+          break
+        case 2:
+          transporte = "Metro"
+          valorBase = 2800
+          break
+        case 3:
+          transporte = "Taxi"
+          valorBase = 5000
+          break
+        case 4:
+          transporte = "Intermunicipal"
+          valorBase = 10000
+          break
+        default:
+          alert("Opción de transporte no válida")
+          document.write("<h2>Recargue la página y elija una opción válida.</h2>")
+      }
+
+
+      switch (condicion) {
+        case 1:
+          descuento = valorBase * 0.20
+          mensaje = "Estudiante (20% de descuento)"
+          color = "green"
+          break
+        case 2:
+          descuento = valorBase * 0.30
+          mensaje = "Adulto Mayor (30% de descuento)"
+          color = "blue"
+          break
+        case 3:
+          descuento = 0
+          mensaje = "Sin descuento aplicado"
+          color = "gray"
+          break
+        default:
+          alert("Opción de condición no válida")
+          document.write("<h2>Recargue la página y elija una opción válida.</h2>")
+      }
+
+
+      valorFinal = valorBase - descuento
+
+
+      document.write(
+        "<div class='contenedor'>" +
+        "El usuario <strong>" + nombre + "</strong> usó el transporte <strong>" + transporte + "</strong> con un valor base de $" + valorBase +
+        ".<br> El valor final a pagar es de <strong>$" + valorFinal + "</strong>. " +
+        "<span style='color:" + color + "'>" + mensaje + "</span>" +
+        "</div>"
+      )
+    </script>
+  </div>
+</body>
+</html>
